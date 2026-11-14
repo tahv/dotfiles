@@ -60,8 +60,8 @@ target = "~/.config/yabai"
 type = "symbolic"
 recurse = false
 
-[macos.files."zsh/.zprofile"]
-target = "~/.zprofile"
+[macos.files."zsh/.zshenv"]
+target = "~/.zshenv"
 type = "symbolic"
 
 [macos.files."zsh/.zshrc"]
