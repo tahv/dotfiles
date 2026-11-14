@@ -60,6 +60,14 @@ target = "~/.config/yabai"
 type = "symbolic"
 recurse = false
 
+[macos.files."zsh/.zprofile"]
+target = "~/.zprofile"
+type = "symbolic"
+
+[macos.files."zsh/.zshrc"]
+target = "~/.config/zsh/.zshrc"
+type = "symbolic"
+
 # Windows ----------------------------------------------------------------------
 
 [windows.files."alacritty.toml"]
