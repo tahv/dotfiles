@@ -11,32 +11,32 @@ vim.api.nvim_create_autocmd("BufReadCmd", {
   command = 'call zip#Browse(expand("<amatch>"))',
 })
 
--- Open help in vertical split
 vim.api.nvim_create_autocmd("FileType", {
+  desc = "Open help in vertical split",
   pattern = "help",
   command = "wincmd L",
 })
 
--- Auto resize splits when the terminal's window is resized
 vim.api.nvim_create_autocmd("VimResized", {
+  desc = "Auto resize splits when resizing the terminal window",
   command = "wincmd =",
 })
 
--- Syntax highlighting for dotenv files
 vim.api.nvim_create_autocmd("BufRead", {
+  desc = "Syntax highlighting for dotenv files",
   group = vim.api.nvim_create_augroup("dotenv-ft", { clear = true }),
   pattern = { ".env", ".env.*" },
   callback = function() vim.bo.filetype = "dosini" end,
 })
 
--- Show cursorline only in active window - enable
 vim.api.nvim_create_autocmd({ "WinEnter", "BufEnter" }, {
+  desc = "Show cursorline in active window",
   group = vim.api.nvim_create_augroup("active-cursorline", { clear = true }),
   callback = function() vim.opt_local.cursorline = true end,
 })
 
--- Show cursorline only in active window - disable
 vim.api.nvim_create_autocmd({ "WinLeave", "BufLeave" }, {
-  group = "active-cursorline",
+  desc = "Hide cursorline in inactive window",
+  group = vim.api.nvim_create_augroup("active-cursorline", { clear = true }),
   callback = function() vim.opt_local.cursorline = false end,
 })
