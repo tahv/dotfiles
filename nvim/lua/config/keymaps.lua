@@ -1,5 +1,3 @@
-local map = vim.keymap.set
-
 vim.keymap.set("n", "<leader>bb", "<cmd>e #<cr>", { desc = "Switch to other [b]uffer" })
 -- vim.keymap.set('n', '<leader>e', ':Explore<cr>', { desc = 'Open [E]xplorer' })
 
@@ -108,16 +106,39 @@ vim.keymap.set("o", "N", "(v:searchforward ? 'Nzz' : 'nzz')", { expr = true, des
 
 vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { desc = "Exit Terminal mode" })
 
--- LSP
--- TODO(Tga): LspStart, LspStop, LspRestart:
--- https://github.com/neovim/nvim-lspconfig/blob/51dbf5359da86721662c87ca10eb73add973737b/plugin/lspconfig.lua
+-- TODO(tga): LspStart, LspStop, LspRestart: https://github.com/neovim/nvim-lspconfig/blob/51dbf5359da86721662c87ca10eb73add973737b/plugin/lspconfig.lua
 
-map("n", "grc", "<cmd>checkhealth vim.lsp<cr><esc>", { desc = "[c]heck health lsp" })
-map("n", "K", function() vim.lsp.buf.hover({ border = "rounded" }) end, { desc = "Hover Documentation" })
+vim.keymap.set("n", "grc", "<cmd>checkhealth vim.lsp<cr><esc>", { desc = "[c]heck health lsp" })
+vim.keymap.set("n", "K", function() vim.lsp.buf.hover({ border = "rounded" }) end, { desc = "Hover Documentation" })
 -- fix python hover: https://www.reddit.com/r/neovim/comments/1gdv1rc/what_is_causeing_the_lsp_hover_docs_to_looks_like/
-map({ "n" }, "<C-s>", function() vim.lsp.buf.signature_help({ border = "rounded" }) end, { desc = "[s]ignature help" })
+vim.keymap.set(
+  { "n" },
+  "<C-s>",
+  function() vim.lsp.buf.signature_help({ border = "rounded" }) end,
+  { desc = "[s]ignature help" }
+)
 
-map("n", "<leader>th", function()
+vim.keymap.set("n", "<leader>th", function()
   local toggle = not vim.lsp.inlay_hint.is_enabled()
   vim.lsp.inlay_hint.enable(toggle)
 end, { desc = "toggle inlay [h]ints" })
+
+-- Shada
+vim.keymap.set("n", "<leader>tS", function()
+  local stdpath = vim.fn.stdpath("state")
+  local files_removed = 0
+  local shada_file = stdpath .. "/shada/main.shada"
+  if vim.fn.filereadable(shada_file) == 1 then
+    vim.fn.delete(shada_file)
+    files_removed = files_removed + 1
+  end
+  for _, file in ipairs(vim.fn.glob(stdpath .. "/shada/main.shada.tmp.*", false, true)) do
+    vim.fn.delete(file)
+    files_removed = files_removed + 1
+  end
+  if files_removed > 0 then
+    vim.notify("Removed " .. files_removed .. " shada file(s)", vim.log.levels.INFO)
+  else
+    vim.notify("No shada files found to remove", vim.log.levels.WARN)
+  end
+end, { desc = "Remove [S]hada files", silent = true })
