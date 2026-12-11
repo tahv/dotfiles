@@ -1,14 +1,12 @@
--- Set leader key before loading plugins so that mappings are correct.
+vim.loader.enable()
+
+-- Define a global 'Config' table to be able to pass data between scripts
+_G.Config = {}
+
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
-if vim.uv.os_uname().sysname == "Windows_NT" then
-  require("win").setup()
-end
-
-require("config.options")
-require("config.keymaps")
-require("config.autocmds")
-require("config.lazy")
-
-vim.cmd.colorscheme("tokyonight-moon")
+require("options")
+require("keymaps")
+require("autocmds")
+require("vim._core.ui2").enable()
