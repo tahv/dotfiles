@@ -15,6 +15,18 @@ require("lazyload").on_vim_enter(function()
     { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
   })
 
+  require("vim.treesitter.query").add_predicate("is-mise?", function(_, _, bufnr, _)
+    local filepath = vim.fs.normalize(vim.api.nvim_buf_get_name(tonumber(bufnr) or 0))
+    local filename = vim.fn.fnamemodify(filepath, ":t")
+    return filename:match("^%.?mise.*%.toml$") ~= nil
+        or filepath:match("/%.?mise/config%.toml$") ~= nil
+        or filepath:match("/%.?mise/config%.local%.toml$") ~= nil
+        or filepath:match("/%.?mise/config%.[^/]+%.toml$") ~= nil
+        or filepath:match("/%.config/mise/mise%.toml$") ~= nil
+        or filepath:match("/%.config/mise/mise%.local%.toml$") ~= nil
+        or filepath:match("/%.?mise/conf%.d/[^/]+%.toml$") ~= nil
+  end, { force = true, all = false })
+
   --- Registered at `plugin/` sourcing time (step 11) so it runs before LSP's
   --- FileType handlers (registered at VimEnter), preventing race conditions
   --- with plugins that use treesitter queries on LspAttach."

@@ -1,0 +1,23 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[settings]
+activate_shims = false  # keeps shims off PATH
+all_compile = false  # use precompiled builds
+
+[settings.python]
+uv_venv_auto = "source"
+
+[tools]
+just = "1.59.0"
+uv = "0.13.14"
+# rust = "1.100.0"
+# "conda:pynvim" = "0.6.0"
+# git-cliff = "2.14.2"
+# "github:agavra/tuicr" = "0.29.0"
+# go = "1.27.4"
+# jq = "1.8.2"
+# node = "26.13.1"
+# "conda:pre-commit" = "4.7.0"
+# prek = "0.5.11"
+# ripgrep = "15.2.0"
+# typos = "1.52.2"

@@ -18,7 +18,6 @@ yabai -m rule --add app="^Cisco AnyConnect Secure Mobility Client$" manage=off
 yabai -m rule --add app="^Firefox$" title="^(Picture-in-Picture)$" manage=off
 yabai -m rule --add app="^System Information$" manage=off
 
-
 # padding
 set_padding="~/.config/yabai/set-padding.sh"
 sh -c $set_padding  # set on startup

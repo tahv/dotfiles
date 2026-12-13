@@ -3,6 +3,10 @@
 [ -d "$XDG_CACHE_HOME/zsh" ] || mkdir -p "$XDG_CACHE_HOME/zsh"
 [ -d "$XDG_CACHE_HOME/python" ] || mkdir -p "$XDG_CACHE_HOME/python"
 
+# ctrl + arrows
+bindkey "\e[1;5C" forward-word
+bindkey "\e[1;5D" backward-word
+
 # shell
 setopt NOBEEP
 setopt NUMERIC_GLOB_SORT  # file10 > file9 > file1
@@ -19,6 +23,7 @@ setopt HIST_FIND_NO_DUPS
 # editor
 export EDITOR="nvim"
 export VISUAL="nvim"
+bindkey -e
 
 # completion
 autoload -Uz compinit && compinit -d "$XDG_CACHE_HOME/zsh/zcompdump-$ZSH_VERSION"
