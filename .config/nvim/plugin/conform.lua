@@ -67,7 +67,7 @@ local function conform_format_with_progression(opts)
   end
 end
 
-require("lazyload").on_vim_enter(function()
+require("lazyload").on_event({ enabled = true }, "VimEnter", function()
   vim.pack.add({
     { src = "https://github.com/stevearc/conform.nvim" },
   })

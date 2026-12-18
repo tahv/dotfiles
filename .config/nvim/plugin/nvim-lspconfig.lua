@@ -1,9 +1,6 @@
-require("lazyload").on_vim_enter(function()
+require("lazyload").on_event({ enabled = true }, "VimEnter", function()
   vim.pack.add({
-    {
-      src = "https://github.com/neovim/nvim-lspconfig",
-      version = vim.version.range("*"),
-    },
+    { src = "https://github.com/neovim/nvim-lspconfig", version = vim.version.range("*") },
     { src = "https://github.com/j-hui/fidget.nvim" },
   })
 

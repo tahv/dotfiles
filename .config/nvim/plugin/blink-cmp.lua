@@ -1,13 +1,9 @@
--- Top-level, other plugins requires it to be on runtimepath.
-vim.pack.add({
-  {
-    src = "https://github.com/Saghen/blink.cmp",
-    version = vim.version.range("1.*"),
-  },
-  { src = "https://github.com/rafamadriz/friendly-snippets" },
-})
+require("lazyload").on_event({ enabled = true }, "VimEnter", function()
+  vim.pack.add({
+    { src = "https://github.com/Saghen/blink.cmp", version = vim.version.range("1.*") },
+    { src = "https://github.com/rafamadriz/friendly-snippets" },
+  })
 
-require("lazyload").on_vim_enter(function()
   require("blink.cmp").setup({
     keymap = {
       preset = "none", -- Disable the default preset

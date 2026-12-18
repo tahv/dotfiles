@@ -9,7 +9,7 @@
 -- Copied from Fredrik Averpil:
 -- https://github.com/fredrikaverpil/dotfiles/blob/e28c86ec60d29af796e7545a85839eb0cbc9be11/stow/shared/.config/nvim-fredrik/plugin/pack_ui.lua
 
-require("lazyload").on_vim_enter(function()
+require("lazyload").now({ enabled = true }, function()
   local api = vim.api
   local ns = api.nvim_create_namespace("pack_ui")
 
@@ -152,22 +152,26 @@ require("lazyload").on_vim_enter(function()
 
   -- Run `git log --oneline <range>` asynchronously; calls callback(commits).
   local function git_log(path, range, callback)
-    vim.system(
-      { "git", "-C", path, "log", "--oneline", range },
-      { text = true },
-      function(res) callback(parse_commits(res.code == 0 and res.stdout or "")) end
-    )
+    vim.system({ "git", "-C", path, "log", "--oneline", range }, { text = true }, function(res)
+      callback(parse_commits(res.code == 0 and res.stdout or ""))
+    end)
   end
 
   -- Returns true if a single commit line has a conventional breaking marker
   -- Matches 'type!:' or 'type(scope)!:'
-  local function is_breaking_commit(c) return c:match("%x+ %w+!:") or c:match("%x+ %w+%b()!:") end
+  local function is_breaking_commit(c)
+    return c:match("%x+ %w+!:") or c:match("%x+ %w+%b()!:")
+  end
 
   -- Returns true if any commit line contains a breaking change marker
-  local function has_breaking_commit(commits) return vim.iter(commits):any(is_breaking_commit) end
+  local function has_breaking_commit(commits)
+    return vim.iter(commits):any(is_breaking_commit)
+  end
 
   -- Collect only the breaking commit lines from a list
-  local function filter_breaking(commits) return vim.iter(commits):filter(is_breaking_commit):totable() end
+  local function filter_breaking(commits)
+    return vim.iter(commits):filter(is_breaking_commit):totable()
+  end
 
   -- Forward declaration (check_updates calls render before it is defined)
   local render
@@ -389,8 +393,12 @@ require("lazyload").on_vim_enter(function()
       end
     end
 
-    table.sort(loaded, function(a, b) return a.spec.name < b.spec.name end)
-    table.sort(not_loaded, function(a, b) return a.spec.name < b.spec.name end)
+    table.sort(loaded, function(a, b)
+      return a.spec.name < b.spec.name
+    end)
+    table.sort(not_loaded, function(a, b)
+      return a.spec.name < b.spec.name
+    end)
 
     local lines = {}
     local hls = {} -- { line, col_start, col_end, hl_group }
@@ -405,7 +413,9 @@ require("lazyload").on_vim_enter(function()
       end
     end
 
-    local function add_hl(lnum, col_start, col_end, hl) table.insert(hls, { lnum, col_start, col_end, hl }) end
+    local function add_hl(lnum, col_start, col_end, hl)
+      table.insert(hls, { lnum, col_start, col_end, hl })
+    end
 
     -- Header
     local status = state.checking and "  (checking...)" or ""
@@ -738,8 +748,12 @@ require("lazyload").on_vim_enter(function()
     vim.keymap.set("n", "X", function()
       local to_clean = vim
         .iter(vim.pack.get(nil, { info = false }))
-        :filter(function(x) return not x.active end)
-        :map(function(x) return x.spec.name end)
+        :filter(function(x)
+          return not x.active
+        end)
+        :map(function(x)
+          return x.spec.name
+        end)
         :totable()
 
       if #to_clean == 0 then
@@ -824,8 +838,12 @@ require("lazyload").on_vim_enter(function()
     end, opts)
 
     -- Navigation
-    vim.keymap.set("n", "]]", function() jump_plugin(1) end, opts)
-    vim.keymap.set("n", "[[", function() jump_plugin(-1) end, opts)
+    vim.keymap.set("n", "]]", function()
+      jump_plugin(1)
+    end, opts)
+    vim.keymap.set("n", "[[", function()
+      jump_plugin(-1)
+    end, opts)
 
     -- Check for updates
     vim.keymap.set("n", "C", check_updates, opts)
@@ -913,7 +931,9 @@ require("lazyload").on_vim_enter(function()
     end
   end, {
     nargs = "?",
-    complete = function() return { "check", "update", "update-all" } end,
+    complete = function()
+      return { "check", "update", "update-all" }
+    end,
     desc = "Open vim.pack plugin manager UI",
   })
 end)

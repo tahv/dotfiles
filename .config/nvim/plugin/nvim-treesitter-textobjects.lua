@@ -68,7 +68,7 @@ local function swap_prev(query_string, query_group)
   end
 end
 
-require("lazyload").on_vim_enter(function()
+require("lazyload").on_event({ enabled = true }, "VimEnter", function()
   vim.pack.add({
     {
       src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
