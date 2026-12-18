@@ -31,7 +31,7 @@ vim.o.cursorline = true -- Highlight cursor line
 -- vim.o.winborder = "solid" -- Floating windows style
 vim.o.wrap = false -- No line wrap
 vim.o.breakindent = true
-vim.o.colorcolumn = "80,88" -- Vertical rulers
+vim.o.colorcolumn = "80" -- Vertical rulers
 
 -- Undo and Swap
 vim.o.undofile = true -- Save undo history
