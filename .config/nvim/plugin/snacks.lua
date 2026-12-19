@@ -12,14 +12,33 @@ require("lazyload").now({ enabled = true }, function()
     dashboard = {
       enabled = true,
       sections = {
-        { section = "keys", gap = 1 },
+        { section = "header" },
+        { section = "keys", gap = 1, padding = 2 },
+        function()
+          if not _G.nvim_startup_ms then
+            _G.nvim_startup_ms = Config.nvim_start_time
+                and string.format("%.2f", (vim.uv.hrtime() - Config.nvim_start_time) / 1e6)
+              or "?"
+          end
+          local ms = _G.nvim_startup_ms
+          local plugin_count = #vim.fn.glob(vim.fn.stdpath("data") .. "/site/pack/*/*/*", false, true)
+          return {
+            align = "center",
+            text = {
+              { "⚡ Neovim started with ", hl = "footer" },
+              { tostring(plugin_count), hl = "special" },
+              { " plugins in ", hl = "footer" },
+              { ms .. "ms", hl = "special" },
+            },
+          }
+        end,
       },
       preset = {
         ---@type snacks.dashboard.Item[]
         keys = {
-          { icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
           { icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
           { icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
+          { icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
           { icon = "󰏗 ", key = "P", desc = "Pack", action = ":Pack" },
           { icon = " ", key = "q", desc = "Quit", action = ":qa" },
         },
@@ -54,6 +73,16 @@ require("lazyload").now({ enabled = true }, function()
       main = {
         file = false,
         current = true,
+      },
+    },
+    styles = {
+      notification = {
+        wo = { wrap = true },
+      },
+      notification_history = {
+        relative = "editor",
+        width = 0.9,
+        height = 0.9,
       },
     },
     words = {
