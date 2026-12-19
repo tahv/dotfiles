@@ -29,11 +29,11 @@ require("lazyload").on_event({ enabled = true }, "VimEnter", function()
     "markdown_inline",
     "regex",
     "requirements",
-  }, { summary = true })
+  })
 
-  --- Registered at `plugin/` sourcing time (step 11) so it runs before LSP's
-  --- FileType handlers (registered at VimEnter), preventing race conditions
-  --- with plugins that use treesitter queries on LspAttach."
+  --- Registered at 'plugin/' sourcing time
+  --- so it runs before LSP's FileType handlers (registered at VimEnter),
+  --- preventing race conditions with plugins using treesitter queries on LspAttach.
   vim.api.nvim_create_autocmd("FileType", {
     desc = "Install languages and start highlighting",
     group = vim.api.nvim_create_augroup("treesitter-start", { clear = true }),
@@ -50,8 +50,7 @@ require("lazyload").on_event({ enabled = true }, "VimEnter", function()
         return
       end
 
-      local ok = pcall(vim.treesitter.start, bufnr, lang)
-      if ok then
+      if pcall(vim.treesitter.start, bufnr, lang) then
         return
       end
 
@@ -59,12 +58,12 @@ require("lazyload").on_event({ enabled = true }, "VimEnter", function()
         return
       end
 
+      if vim.list_contains(require("nvim-treesitter").get_installed(), lang) then
+        return
+      end
+
       if vim.fn.executable("tree-sitter") == 0 then
-        vim.api.nvim_echo(
-          { { "error: Missing 'tree-sitter' CLI, install it with 'mason.nvim'", "ErrorMsg" } },
-          true,
-          {}
-        )
+        vim.api.nvim_echo({ { "error: Missing 'tree-sitter' CLI", "ErrorMsg" } }, true, {})
         return
       end
 
