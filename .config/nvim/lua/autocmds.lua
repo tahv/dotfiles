@@ -37,6 +37,6 @@ vim.api.nvim_create_autocmd({ "WinEnter", "BufEnter" }, {
 
 vim.api.nvim_create_autocmd({ "WinLeave", "BufLeave" }, {
   desc = "Hide cursorline in inactive window",
-  group = vim.api.nvim_create_augroup("active-cursorline", { clear = true }),
+  group = vim.api.nvim_create_augroup("active-cursorline", { clear = false }),
   callback = function() vim.opt_local.cursorline = false end,
 })
