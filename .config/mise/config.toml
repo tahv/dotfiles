@@ -8,7 +8,7 @@ all_compile = false  # use precompiled builds
 uv_venv_auto = "source"
 
 [tools]
-just = "1.59.0"
+just = "1.60.0"
 ripgrep = "16.0.0"
 tree-sitter = "0.27.3"
 uv = "0.13.14"
