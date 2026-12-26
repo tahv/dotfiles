@@ -3,9 +3,9 @@
 [ -d "$XDG_CACHE_HOME/zsh" ] || mkdir -p "$XDG_CACHE_HOME/zsh"
 [ -d "$XDG_CACHE_HOME/python" ] || mkdir -p "$XDG_CACHE_HOME/python"
 
-# ctrl + arrows
-bindkey "\e[1;5C" forward-word
-bindkey "\e[1;5D" backward-word
+bindkey -e                      # emacs keymap
+bindkey "\e[1;5C" forward-word  # ctrl + right
+bindkey "\e[1;5D" backward-word # ctrl + left
 
 # shell
 setopt NOBEEP
