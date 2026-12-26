@@ -50,26 +50,24 @@ require("lazyload").on_event({ enabled = true }, "VimEnter", function()
         return
       end
 
-      if pcall(vim.treesitter.start, bufnr, lang) then
-        return
+      local started = pcall(vim.treesitter.start, bufnr, lang)
+      if not started then
+        if not vim.tbl_contains(require("nvim-treesitter").get_available(), lang) then
+          return
+        end
+
+        if vim.fn.executable("tree-sitter") == 0 then
+          vim.api.nvim_echo({ { "error: Missing 'tree-sitter' CLI", "ErrorMsg" } }, true, {})
+          return
+        end
+
+        require("nvim-treesitter").install({ lang }, { summary = true }):wait(30000)
+        started = pcall(vim.treesitter.start, bufnr, lang)
       end
 
-      if not require("nvim-treesitter.parsers")[lang] then
-        return
+      if started then
+        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
       end
-
-      if vim.list_contains(require("nvim-treesitter").get_installed(), lang) then
-        return
-      end
-
-      if vim.fn.executable("tree-sitter") == 0 then
-        vim.api.nvim_echo({ { "error: Missing 'tree-sitter' CLI", "ErrorMsg" } }, true, {})
-        return
-      end
-
-      require("nvim-treesitter").install({ lang }, { summary = true }):wait(30000)
-      pcall(vim.treesitter.start, bufnr, lang)
-      -- vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
     end,
   })
 end)
